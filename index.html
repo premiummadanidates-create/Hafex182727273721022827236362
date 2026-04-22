@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HAFEX — Building Trust, Delivering Value</title>
+<link rel="icon" href="assets/logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ============ HEADER (minimal, Shopify-style) ============ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="ic-btn" aria-label="Menu" onclick="openMenu()">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="ic-btn" aria-label="Search" onclick="openSearch()">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+
+    <a class="brand" href="#" onclick="goHome();return false;">HAFEX</a>
+
+    <div class="header-right">
+      <button class="ic-btn" aria-label="Account" onclick="openAccount()">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="ic-btn" aria-label="Cart" onclick="openCart()">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- inline expanding search -->
+  <div class="search-row" id="searchRow">
+    <div class="wrap">
+      <input id="searchInput" placeholder="Search products..."/>
+      <button class="search-btn" onclick="applySearch()">Search</button>
+      <button class="ic-btn" onclick="closeSearch()" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="kicker">PREMIUM COLLECTION</div>
+      <h1>Browse our<br/>latest products</h1>
+      <p>Building Trust, Delivering Value — quality products, secure checkout and reliable delivery across India.</p>
+      <button class="btn-shop" onclick="scrollToCatalog()">Shop all</button>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+    </div>
+  </section>
+
+  <div class="category-bar" id="categoryBar"></div>
+
+  <section class="section" id="catalogSection">
+    <div class="section-title">
+      <h2 id="catalogTitle">All Products</h2>
+      <span class="muted" id="catalogCount"></span>
+    </div>
+    <div id="catalog"></div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="brand-foot">HAFEX</div>
+      <p class="small">293 Patka Mansion, 3rd Floor, Room 71<br/>Phone: 9004821226<br/>Email: hafextraiders@gmail.com</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <p class="small">Cash on Delivery available across India. Auto-generated invoices for every order.</p>
+    </div>
+    <div>
+      <h4>Information</h4>
+      <p class="small"><a href="terms.html" style="color:#cfd5e8;text-decoration:underline">Terms & Conditions</a></p>
+      <p class="small">Building trust, delivering value — every order, every time.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px;border-top:1px solid #2a3768;padding-top:16px">
+    <div class="small">© <span id="yr"></span> HAFEX. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ============ SIDE MENU ============ -->
+<div class="drawer-mask" id="drawerMask" onclick="closeDrawers()"></div>
+
+<aside class="drawer drawer-left" id="menuDrawer">
+  <header><h3>Menu</h3><button class="close-btn" onclick="closeDrawers()">&times;</button></header>
+  <div class="body">
+    <div class="menu-section-title">Browse</div>
+    <a class="menu-link" onclick="closeDrawers();goHome()">All Products</a>
+    <div id="menuCategories"></div>
+    <div class="divider"></div>
+    <div class="menu-section-title">Account</div>
+    <a class="menu-link" onclick="closeDrawers();openAccount()">My Account</a>
+    <a class="menu-link" onclick="closeDrawers();openOrders()">My Orders</a>
+    <a class="menu-link" onclick="closeDrawers();openWishlist()">Wishlist</a>
+    <div class="divider"></div>
+    <a class="menu-link" href="terms.html">Terms & Conditions</a>
+  </div>
+</aside>
+
+<aside class="drawer" id="cartDrawer">
+  <header><h3>Your Cart</h3><button class="close-btn" onclick="closeDrawers()">&times;</button></header>
+  <div class="body" id="cartBody"></div>
+  <footer>
+    <div class="row-between" style="margin-bottom:12px"><strong>Total</strong><strong id="cartTotal" style="font-size:20px;color:var(--navy)">&#8377;0</strong></div>
+    <button class="btn btn-primary btn-block" onclick="goCheckout()" style="padding:14px">Proceed to Checkout</button>
+  </footer>
+</aside>
+
+<aside class="drawer" id="wishDrawer">
+  <header><h3>Wishlist</h3><button class="close-btn" onclick="closeDrawers()">&times;</button></header>
+  <div class="body" id="wishBody"></div>
+</aside>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modal">
+    <header><h3 id="modalTitle">Title</h3><button class="close-btn" onclick="closeModal()">&times;</button></header>
+    <div class="body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script src="firebase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

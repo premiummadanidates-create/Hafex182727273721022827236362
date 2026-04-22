@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>HAFEX — Invoice</title>
+<link rel="stylesheet" href="style.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body style="background:#eef0f7">
+<div style="max-width:800px;margin:30px auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.08)">
+  <div id="invoiceTarget">
+    <p style="color:#6b7280;text-align:center">
+      Open this page from the "My Orders" section after a purchase to view a printable invoice.<br/>
+      Or pass an order via <code>?id=ORDER_ID</code> when integrated with Firestore.
+    </p>
+  </div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+    <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+    <button class="btn btn-primary" onclick="dl()">⬇ Download PDF</button>
+  </div>
+</div>
+<script>
+function dl(){ html2pdf().from(document.getElementById('invoiceTarget')).save('HAFEX-Invoice.pdf'); }
+</script>
+</body>
+</html>
